@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayMumbai | Luxury & Offers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --accent: #fd79a8;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Dark Mode Support */
+        [data-theme="dark"] {
+            --bg: #0f111a;
+            --card: #1c1e29;
+            --white: #1c1e29;
+            --text: #ffffff;
+            --light: #0f111a;
+            --dark: #f9f9f9;
+        }
+
+        * { margin:0; padding:0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: 0.3s ease; }
+        body { background: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        /* Navigation */
+        nav { background: var(--white); padding: 15px 5%; position: sticky; top:0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        #theme-toggle { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--dark); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        .hero { 
+            height: 70vh; 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px;
+        }
+        .hero-content h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+
+        .search-container {
+            background: var(--white); padding: 25px; border-radius: 20px;
+            width: 100%; max-width: 900px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        .search-grid { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+        .search-item { flex: 1; min-width: 200px; text-align: left; }
+        .search-item label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; color: #888; text-transform: uppercase; }
+        .input-row { display: flex; align-items: center; background: #f1f2f6; padding: 12px 15px; border-radius: 12px; color: #333; }
+        .input-row input, .input-row select { border: none; background: transparent; width: 100%; margin-left: 10px; outline: none; font-size: 1rem; color: #333;}
+
+        .hero-search-btn { 
+            background: var(--gradient); color: white; border: none; 
+            padding: 15px 35px; border-radius: 12px; font-weight: 700; 
+            cursor: pointer; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        .hero-search-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6); }
+
+        .section-title { font-size: 2rem; margin-bottom: 30px; text-align: center; }
+        .section-title span { font-size: 1rem; color: var(--accent); display: block; }
+        .container { padding: 80px 5%; max-width: 1300px; margin: 0 auto; }
+
+        .offers-section { padding: 60px 5%; background: var(--white); }
+        .offers-grid { display: flex; gap: 25px; margin-top: 30px; flex-wrap: wrap; justify-content: center;}
+        .offer-card { flex: 1; min-width: 300px; max-width: 500px; background: var(--gradient); color: white; padding: 40px; border-radius: 25px; position: relative; overflow: hidden; text-align: left;}
+        .offer-card.purple { background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); }
+        .offer-tag { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.2); padding: 6px 15px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; }
+
+        .hotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: var(--white); border-radius: 25px; overflow: hidden; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.03); }
+        .card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .card-img-container { position: relative; width: 100%; height: 220px; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .card-badge { position: absolute; bottom: 15px; left: 15px; background: var(--white); color: var(--dark); padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+
+        /* Modal Styling */
+        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 2000; overflow-y: auto;}
+        .modal-content { background: var(--white); width: 95%; max-width: 550px; margin: 40px auto; padding: 35px; border-radius: 30px; position: relative; animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-btn { position: absolute; right: 25px; top: 20px; font-size: 1.8rem; cursor: pointer; color: #888; }
+        
+        /* Payment Methods Styling */
+        .pay-tabs { display: flex; gap: 10px; margin-bottom: 20px; background: #f1f2f6; padding: 5px; border-radius: 15px; }
+        .pay-tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; border-radius: 12px; font-weight: 600; font-size: 0.85rem; transition: 0.3s; }
+        .pay-tab.active { background: var(--white); color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        
+        .payment-box { display: none; }
+        .payment-box.active { display: block; }
+        
+        .date-range { display: flex; gap: 15px; margin: 20px 0; }
+        .date-input { flex: 1; }
+        .date-input label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 5px; }
+        .date-input input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none; }
+        
+        .status-badge { display: inline-block; padding: 8px 15px; border-radius: 12px; font-size: 0.85rem; margin-top: 12px; font-weight: 600; }
+        .bill-summary { background: #f8f9fa; padding: 20px; border-radius: 20px; margin: 20px 0; color: #333;}
+        .bill-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+        .bill-total { border-top: 2px dashed #ddd; padding-top: 15px; margin-top: 10px; font-weight: 800; font-size: 1.2rem; color: var(--primary); display: flex; justify-content: space-between; }
+        
+        .payment-box input { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #ddd; }
+        .pay-confirm-btn { width: 100%; padding: 18px; background: var(--gradient); color: white; border: none; border-radius: 15px; font-weight: 700; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+        .pay-confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Improved Footer */
+        footer { background: #161821; color: white; padding: 60px 5% 30px; }
+        .footer-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .footer-brand h2 span { color: var(--primary); }
+        .footer-brand p { color: #94a3b8; margin: 15px 0; line-height: 1.6; }
+        .socials { display: flex; gap: 15px; margin-top: 20px; }
+        .socials a { width: 40px; height: 40px; background: #2d3436; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; text-decoration: none; transition: 0.3s; }
+        .socials a:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.1rem; color: var(--primary); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-col ul li a:hover { color: white; padding-left: 5px; }
+        .footer-bottom { text-align: center; margin-top: 50px; padding-top: 25px; border-top: 1px solid #2d3436; font-size: 0.85rem; color: #64748b; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .search-grid { flex-direction: column; align-items: stretch; }
+            .footer-main { text-align: center; }
+            .socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Stay<span>Mumbai</span></a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#hotels">Hotels</a></li>
+                </ul>
+                <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+                <div class="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Premium Stays in Mumbai</h1>
+            <div class="search-container">
+                <div class="search-grid">
+                    <div class="search-item">
+                        <label>Location</label>
+                        <div class="input-row">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="areaSearch" placeholder="Where in Mumbai?" onkeyup="filterMumbai()">
+                        </div>
+                    </div>
+                    <div class="search-item">
+                        <label>Budget</label>
+                        <div class="input-row">
+                            <i class="fas fa-rupee-sign"></i>
+                            <select id="priceFilter" onchange="filterMumbai()">
+                                <option value="all">All Prices</option>
+                                <option value="low">Pocket Friendly (< ₹6k)</option>
+                                <option value="high">Luxury Stays (> ₹6k)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="hero-search-btn" onclick="document.getElementById('hotels').scrollIntoView({behavior: 'smooth'})">Explore Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="offers-section" id="offers">
+        <h2 class="section-title">Exclusive Deals <span>Limited Time Offers</span></h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-tag">50% OFF</div>
+                <h3>Weekend Dhamaka</h3>
+                <p>Book for 2 nights at Juhu and get 1 night absolutely free!</p>
+            </div>
+            <div class="offer-card purple">
+                <div class="offer-tag">BEST VALUE</div>
+                <h3>Early Bird</h3>
+                <p>Book 30 days in advance and save flat ₹2000 on luxury suites.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="hotels">
+        <h2 class="section-title">Discover Accommodations <span>Handpicked for you</span></h2>
+        <div id="hotelGrid" class="hotel-grid"></div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-brand">
+                <h2>Stay<span>Mumbai</span></h2>
+                <p>Find your home in the City of Dreams. Quality, Luxury, and Comfort guaranteed for every traveler.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Our Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 StayMumbai. All rights reserved. Built for Mumbai with ❤️</p>
+        </div>
+    </footer>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="booking-header">
+                <h2 id="modalTitle">Hotel Name</h2>
+                <div id="availabilityStatus" class="status-badge" style="background: #eee;">Select Dates</div>
+            </div>
+            
+            <div class="form-body">
+                <div class="date-range">
+                    <div class="date-input">
+                        <label>Check-in</label>
+                        <input type="date" id="checkInDate" onchange="checkAvailability()">
+                    </div>
+                    <div class="date-input">
+                        <label>Check-out</label>
+                        <input type="date" id="checkOutDate" onchange="checkAvailability()">
+                    </div>
+                </div>
+                
+                <div class="bill-summary">
+                    <div class="bill-row"><span>Price per Night</span><span id="basePrice">₹0</span></div>
+                    <div class="bill-row"><span>Total Nights</span><span id="nightCount">0</span></div>
+                    <div class="bill-total"><span>Total Payable</span><span id="totalAmt">₹0</span></div>
+                </div>
+
+                <h4 style="margin-bottom: 12px; font-size: 0.95rem;">Payment Method</h4>
+                <div class="pay-tabs">
+                    <div class="pay-tab active" onclick="switchPayMethod('card')">Card</div>
+                    <div class="pay-tab" onclick="switchPayMethod('upi')">UPI</div>
+                    <div class="pay-tab" onclick="switchPayMethod('net')">Net Banking</div>
+                </div>
+
+                <div id="cardBox" class="payment-box active">
+                    <input type="text" id="cardName" placeholder="Cardholder Name">
+                    <input type="text" placeholder="Card Number (16 Digits)">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="MM/YY">
+                        <input type="password" placeholder="CVV">
+                    </div>
+                </div>
+
+                <div id="upiBox" class="payment-box">
+                    <input type="text" id="upiId" placeholder="Enter UPI ID (e.g., name@okaxis)">
+                    <p style="font-size: 0.75rem; color: #888; text-align: center;">OR scan QR code on next step</p>
+                </div>
+
+                <div id="netBox" class="payment-box">
+                    <select style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 15px;">
+                        <option>Select Bank</option>
+                        <option>HDFC Bank</option>
+                        <option>SBI</option>
+                        <option>ICICI Bank</option>
+                        <option>Axis Bank</option>
+                    </select>
+                </div>
+
+                <button class="pay-confirm-btn" id="payBtn" disabled onclick="processPayment()">Confirm & Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mumbaiHotels = [
+            { id: 1, name: "The Taj Palace", area: "Colaba", price: 18000, img: "https://images.unsplash.com/photo-1566073771259-6a8506099945", rating: 4.9 },
+            { id: 2, name: "Juhu Residency", area: "Juhu", price: 5500, img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4", rating: 4.5 },
+            { id: 3, name: "Marine View", area: "Marine Drive", price: 9500, img: "https://images.unsplash.com/photo-1551882547-ff43c69e5cf2", rating: 4.7 },
+            { id: 4, name: "Bandra Green", area: "Bandra", price: 4200, img: "https://images.unsplash.com/photo-1493246507139-91e8bef99c1a", rating: 4.2 },
+            { id: 5, name: "The Oberoi", area: "Nariman Point", price: 15000, img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb", rating: 4.8 },
+            { id: 6, name: "Andheri Hub", area: "Andheri", price: 3000, img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af", rating: 4.0 }
+        ];
+
+        let activeHotel = null;
+
+        function renderHotels(data) {
+            const grid = document.getElementById('hotelGrid');
+            grid.innerHTML = data.map(h => `
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="${h.img}?auto=format&fit=crop&w=500&q=80" alt="${h.name}">
+                        <div class="card-badge">⭐ ${h.rating}</div>
+                    </div>
+                    <div class="card-body" style="padding:25px">
+                        <h3 style="margin-bottom:8px">${h.name}</h3>
+                        <p style="color:#636e72; font-size:0.9rem; margin-bottom:15px">
+                            <i class="fas fa-map-marker-alt"></i> ${h.area}, Mumbai
+                        </p>
+                        <div style="display:flex; justify-content:space-between; align-items:center">
+                            <span style="font-size:1.25rem; font-weight:800; color:var(--primary)">₹${h.price} <small style="font-size:0.7rem; color:#888">/night</small></span>
+                            <button class="hero-search-btn" style="padding:10px 20px; font-size:0.85rem" onclick="openBooking(${h.id})">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openBooking(id) {
+            activeHotel = mumbaiHotels.find(h => h.id === id);
+            document.getElementById('modalTitle').innerText = activeHotel.name;
+            document.getElementById('basePrice').innerText = "₹" + activeHotel.price;
+            document.getElementById('bookingModal').style.display = "block";
+            resetBooking();
+        }
+
+        function switchPayMethod(method) {
+            document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.payment-box').forEach(b => b.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(method + 'Box').classList.add('active');
+        }
+
+        function checkAvailability() {
+            const checkIn = new Date(document.getElementById('checkInDate').value);
+            const checkOut = new Date(document.getElementById('checkOutDate').value);
+            const status = document.getElementById('availabilityStatus');
+            const payBtn = document.getElementById('payBtn');
+
+            if (checkIn != "Invalid Date" && checkOut != "Invalid Date" && checkOut > checkIn) {
+                const diffTime = Math.abs(checkOut - checkIn);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                status.innerText = "✅ Available!";
+                status.style.background = "#e1f5fe"; status.style.color = "#0288d1";
+                document.getElementById('nightCount').innerText = diffDays;
+                document.getElementById('totalAmt').innerText = "₹" + (diffDays * activeHotel.price);
+                payBtn.disabled = false;
+            } else {
+                status.innerText = "❌ Select valid range";
+                status.style.background = "#ffeaa7"; status.style.color = "#856404";
+                payBtn.disabled = true;
+                document.getElementById('totalAmt').innerText = "₹0";
+            }
+        }
+
+        function resetBooking() {
+            document.getElementById('checkInDate').value = "";
+            document.getElementById('checkOutDate').value = "";
+            document.getElementById('nightCount').innerText = "0";
+            document.getElementById('totalAmt').innerText = "₹0";
+            document.getElementById('payBtn').disabled = true;
+            switchPayMethod('card'); // Reset to default tab
+        }
+
+        function processPayment() {
+            alert(`Booking Request Received for ${activeHotel.name}!\n\nProcessing payment and sending confirmation to your email.`);
+            document.getElementById('bookingModal').style.display = "none";
+        }
+
+        document.getElementById('closeModal').onclick = () => document.getElementById('bookingModal').style.display = "none";
+
+        function filterMumbai() {
+            const text = document.getElementById('areaSearch').value.toLowerCase();
+            const range = document.getElementById('priceFilter').value;
+            let filtered = mumbaiHotels.filter(h => h.area.toLowerCase().includes(text) || h.name.toLowerCase().includes(text));
+            if(range === 'low') filtered = filtered.filter(h => h.price < 6000);
+            if(range === 'high') filtered = filtered.filter(h => h.price >= 6000);
+            renderHotels(filtered);
+        }
+
+        document.getElementById('theme-toggle').onclick = () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            document.getElementById('theme-toggle').innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+
+        window.onload = () => renderHotels(mumbaiHotels);
+    </script>
+</body>
+</html>
